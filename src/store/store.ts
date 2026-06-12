@@ -1,7 +1,10 @@
 import { configureStore } from '@reduxjs/toolkit'
+import  todoSlice  from '../reducer/todoslice'
 
 export const store = configureStore({
-  reducer: {},
+  reducer: {
+    Todo:todoSlice
+  },
 })
 
 // Infer the `RootState` and `AppDispatch` types from the store itself
