@@ -1,31 +1,49 @@
 import { createSlice } from '@reduxjs/toolkit'
-import img from "../assets/hero.png"
+import { getData } from '../api/todoapi'
 
-interface IData{
-    id:number,
-    name:string,
-    img:string,
-    job:string
+interface Images {
+  id: number;
+  imageName: string;
+}
+
+interface IData {
+  id: number;
+  name: string;
+  description: string;
+  images: Images[];
+  isCompleted: boolean;
 }
 
 export interface todoState {
-  data: IData[]
+  data: IData[];
+  isLoading: boolean;
+  isError: boolean;
 }
 
 const initialState: todoState = {
-  data: [
-    {id:1,name:"abdulloh",img:img,job:"adidas"}
-  ],
+  data: [],
+  isLoading: false,
+  isError: false,
 }
 
 export const todoSlice = createSlice({
   name: 'Todo',
   initialState,
-  reducers: {
-    
-  },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder.addCase(getData.pending, (state) => {
+      state.isLoading = true
+    })
+    builder.addCase(getData.fulfilled, (state, { payload }) => {
+      state.isLoading = false
+      state.isError = false
+      state.data = payload
+    })
+    builder.addCase(getData.rejected, (state) => {
+      state.isLoading = false
+      state.isError = true
+    })
+  }
 })
-
-export const {} = todoSlice.actions
 
 export default todoSlice.reducer
