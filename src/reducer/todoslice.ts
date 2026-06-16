@@ -1,11 +1,8 @@
 import { createSlice } from '@reduxjs/toolkit'
-import img from "../assets/hero.png"
 
 interface IData{
     id:number,
     name:string,
-    img:string,
-    job:string
 }
 
 export interface todoState {
@@ -13,9 +10,7 @@ export interface todoState {
 }
 
 const initialState: todoState = {
-  data: [
-    {id:1,name:"abdulloh",img:img,job:"adidas"}
-  ],
+  data: [],
 }
 
 export const todoSlice = createSlice({
@@ -26,6 +21,6 @@ export const todoSlice = createSlice({
   },
 })
 
-export const {} = todoSlice.actions
+// export const {} = todoSlice.actions
 
 export default todoSlice.reducer
